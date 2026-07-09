@@ -44,7 +44,7 @@ class Command(BaseCommand):
         obj, created = Assistant.objects.get_or_create(
             title=assistant_data['title'], defaults=assistant_data
         )
-        self.stdout.write(f'Assistant {obj.title}: {"created" if created else "exists"}')
+        self.stdout.write(f'Assistant (id={obj.id}): {"created" if created else "exists"}')
 
         if not User.objects.filter(username='admin').exists():
             User.objects.create_superuser(username='admin', email='admin@example.com', password='AdminPass123')
